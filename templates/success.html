@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureShare — Ссылка готова</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">SecureShare</div>
+        <div class="logo-sub">Безопасный обмен данными</div>
+        <h2>Ссылка готова!</h2>
+        <div class="link-box">
+            <input type="text" id="linkField" value="{{ link }}" readonly>
+            <button class="copy-btn" onclick="copyLink()">Копировать</button>
+        </div>
+        <p class="info">Файл защищён. Ссылка действительна {{ ttl_label }}. Лимит: {{ limit }} скачиваний.</p>
+        <a href="/" style="text-decoration:none;"><button class="btn btn-secondary">Загрузить ещё</button></a>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

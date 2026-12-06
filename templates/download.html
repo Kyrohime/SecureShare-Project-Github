@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureShare — Скачивание</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">SecureShare</div>
+        <div class="logo-sub">Безопасный обмен данными</div>
+        <h2>Файл готов к скачиванию</h2>
+        <form action="/d/{{ token }}" method="post">
+            <button type="submit" class="btn">Скачать</button>
+        </form>
+    </div>
+</body>
+</html>

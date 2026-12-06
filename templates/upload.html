@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureShare — Загрузка файла</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="logo">SecureShare</div>
+        <div class="logo-sub">Безопасный обмен данными</div>
+        <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
+            <label class="dropzone" id="dropzone">
+                <span id="fileLabel">Перетащите файл сюда или нажмите для выбора</span>
+                <input type="file" name="file" id="fileInput" required>
+            </label>
+            <div class="field">
+                <label>Пароль (необязательно)</label>
+                <input type="password" name="password" placeholder="Оставьте пустым, если не нужен">
+            </div>
+            <div class="field">
+                <label>Срок жизни (секунды)</label>
+                <input type="number" name="ttl" id="ttlInput" value="60" min="10" max="604800" required>
+                <div style="margin-top: 6px;">
+                    <button type="button" class="quick-btn" onclick="setTtl(60)">1 мин</button>
+                    <button type="button" class="quick-btn" onclick="setTtl(3600)">1 час</button>
+                    <button type="button" class="quick-btn" onclick="setTtl(86400)">1 день</button>
+                    <button type="button" class="quick-btn" onclick="setTtl(604800)">1 неделя</button>
+                </div>
+            </div>
+            <div class="field">
+                <label>Лимит скачиваний</label>
+                <input type="number" name="limit" value="5" min="1" max="100" required>
+            </div>
+            <button type="submit" class="btn">Загрузить</button>
+        </form>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
